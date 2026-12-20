@@ -6,6 +6,6 @@
 2. Clique em **Instalar** ou **Atualizar**. Aguarde a verificação do download.
 3. Escolha a resolução e clique em **Jogar**.
 
-Quem ainda usa o launcher da v1.0.0 precisa baixar este executável uma vez. Guarde o novo launcher para as próximas atualizações. Ele procura novas versões ao abrir e a cada cinco minutos enquanto estiver aberto.
+Baixe este executável uma vez se o seu launcher ainda não tem limpeza automática. Depois de verificar e ativar a nova versão, ele remove os arquivos originais da anterior e preserva arquivos extras ou modificados. Guarde o novo launcher para as próximas atualizações. Ele procura novas versões ao abrir e a cada cinco minutos enquanto estiver aberto.
 
 Para jogar em grupo, todos devem atualizar antes de entrar na sala.
