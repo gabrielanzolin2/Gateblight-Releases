@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0e0d">
+  <meta name="description" content="Explore o labirinto e proteja a clareira em Gateblight, um jogo de sobrevivência e terror para PC. Conheça Lia e o Vigia, assista ao trailer e acompanhe as atualizações.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; object-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+  <meta property="og:title" content="Gateblight — Sobrevivência no labirinto">
+  <meta property="og:description" content="Além dos muros, os infectados esperam. Explore o labirinto e defenda a clareira sozinho ou com amigos.">
+  <meta property="og:image" content="https://gabrielanzolin2.github.io/Gateblight-Releases/media/social.jpg">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Gateblight — Sobrevivência no labirinto</title>
+  <link rel="icon" href="media/emblema.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="media/mirante.webp" fetchpriority="high">
+  <link rel="preload" as="font" href="media/SemiBold.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="media/Bold.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#jogo">Pular para o conteúdo</a>
+  <header class="mast">
+    <div class="wrap header-row">
+      <a class="brand" href="#inicio" aria-label="Gateblight, início"><img width="39" height="39" alt="" src="media/emblema.svg">Gateblight</a>
+      <nav id="nav" aria-label="Principal">
+        <a href="#inicio" aria-current="location">Início</a>
+        <a href="#jogo">O jogo</a>
+        <a href="#sobreviventes">Sobreviventes</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#atualizacoes">Atualizações</a>
+      </nav>
+      <div class="tools">
+        <button id="audio" aria-pressed="false" aria-label="Som ambiente" type="button">
+          <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span id="sound-label">Som desligado</span>
+        </button>
+        <button id="menu" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6H22M2 12H22M2 18H22"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="inicio" class="hero" aria-label="Início">
+      <div class="scenery" aria-hidden="true">
+        <div class="camera">
+          <img src="media/mirante.webp" alt="" class="cover" fetchpriority="high">
+          <img src="media/sentinela.webp" alt="" class="cover alt" fetchpriority="low">
+          <div class="lights"></div>
+        </div>
+      </div>
+      <div class="shade"></div>
+      <canvas id="cinders" aria-hidden="true"></canvas>
+      <div class="wrap hero-content">
+        <div class="hero-story">
+          <p class="eyebrow">Terror de sobrevivência</p>
+          <h1><img src="media/gateblight.svg" width="659" height="202" alt="Gateblight" fetchpriority="high"></h1>
+          <p class="intro">Explore o labirinto, fortaleça a clareira e enfrente os infectados. Sozinho ou com amigos.</p>
+          <div class="actions">
+            <button id="watch" class="action primary" type="button" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2L21 12 5 22Z"/></svg>Assistir ao trailer</button>
+            <button class="action locked" type="button" disabled aria-describedby="status"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10H19V21H5ZM8 10V7A4 4 0 0 1 16 7V10M12 15V17"/></svg>Download indisponível</button>
+          </div>
+        </div>
+        <div class="hero-base">
+          <a class="latest" href="#atualizacoes">
+            <img src="media/infectados.webp" alt="" width="106" height="66">
+            <span><span id="latest-version" class="label">Atualização 1.0.4</span><b id="latest-title">Carcereiro e Rasgada</b></span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12H19M13 6 19 12 13 18"/></svg>
+          </a>
+          <a class="scroll" href="#jogo" aria-label="Explorar o jogo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 12 12 19 5M5 12 12 19 19 12"/></svg></a>
+          <div class="picks" role="group" aria-label="Escolher sobrevivente">
+            <button type="button" data-person="vigia" aria-pressed="true"><img src="media/vigia.webp" width="66" height="70" alt=""><span>Vigia</span></button>
+            <button type="button" data-person="lia" aria-pressed="false"><img src="media/lia.webp" width="66" height="70" alt=""><span>Lia</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block world" id="jogo" aria-labelledby="world-title">
+      <div class="wrap split">
+        <div class="world-art reveal">
+          <figure id="scene-0"><img class="cover" src="media/clareira.webp" alt="Vigia e Lia na clareira cercada pelas muralhas" loading="lazy"></figure>
+          <figure id="scene-1" hidden><img class="cover" src="media/nevoa.webp" alt="Uma silhueta na névoa do labirinto" loading="lazy"></figure>
+          <figure id="scene-2" hidden><img class="cover" src="media/horda.webp" alt="O Vigia acerta um infectado com o machado" loading="lazy"></figure>
+        </div>
+        <div class="world-info reveal">
+          <p class="eyebrow">O jogo</p>
+          <h2 id="world-title">Entre muros</h2>
+          <div class="choices" role="group" aria-label="Conhecer o jogo">
+            <button data-scene="0" aria-pressed="true">A clareira</button>
+            <button data-scene="1" aria-pressed="false">O labirinto</button>
+            <button data-scene="2" aria-pressed="false">A horda</button>
+          </div>
+          <div class="world-copy" aria-live="polite">
+            <p>Quando a grade do elevador se abre, você encontra uma clareira cercada por muralhas. Junte galhos e pedras, fabrique seu primeiro machado e erga barricadas antes de escurecer.</p>
+            <p hidden>A luz se perde logo depois do portão. Entre os corredores de concreto, o eco dos seus passos se mistura ao rangido de metal. Pare um instante e escute quem ainda está andando.</p>
+            <p hidden>Ao cair da noite, os infectados avançam contra o portão norte. Reforce as defesas e prepare o machado. Se uma barricada ceder, a luta continua dentro da clareira.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobreviventes" class="people" aria-labelledby="people-title">
+      <div class="wrap split">
+        <div class="portrait">
+          <img class="cover" src="media/vigia.webp" alt="Ilustração do Vigia" loading="lazy">
+          <img class="cover alt" src="media/lia.webp" alt="Ilustração da Lia" loading="lazy" aria-hidden="true">
+        </div>
+        <div class="bio reveal">
+          <h2 class="eyebrow" id="people-title">Sobreviventes</h2>
+          <div aria-live="polite">
+            <article><h3>Vigia</h3><p>Do alto do mirante, o Vigia acompanha cada movimento além do portão. De machado em punho, ele é o primeiro a ver a névoa se abrir.</p></article>
+            <article hidden><h3>Lia</h3><p>Mecânica de elevadores, Lia conhece o som de um cabo prestes a ceder. Na subida para a clareira, ela ouve algo que nunca veio das engrenagens.</p></article>
+          </div>
+          <div class="picks" role="group" aria-label="Escolher sobrevivente">
+            <button type="button" data-person="vigia" aria-pressed="true"><img src="media/vigia.webp" width="66" height="70" alt=""><span>Vigia</span></button>
+            <button type="button" data-person="lia" aria-pressed="false"><img src="media/lia.webp" width="66" height="70" alt=""><span>Lia</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria" class="block" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="heading reveal">
+          <p class="eyebrow">Galeria</p>
+          <h2 id="gallery-title">Além do portão</h2>
+        </div>
+        <div class="gallery reveal">
+          <button type="button" aria-haspopup="dialog"><img src="media/corredor.webp" alt="Infectada se aproxima na luz do corredor" loading="lazy"><span>Os infectados</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button>
+          <button type="button" aria-haspopup="dialog"><img src="media/subida.webp" alt="Cabine do elevador enferrujada" loading="lazy"><span>A subida</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button>
+          <button type="button" aria-haspopup="dialog"><img src="media/muralhas.webp" alt="O céu visto de dentro da clareira" loading="lazy"><span>As muralhas</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button>
+          <button type="button" aria-haspopup="dialog"><img src="media/confronto.webp" alt="Lia em combate com um infectado" loading="lazy"><span>Corpo a corpo</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button>
+          <button type="button" aria-haspopup="dialog"><img src="media/nevoa.webp" alt="Infectado de guarda no labirinto" loading="lazy"><span>Passos na névoa</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section id="atualizacoes" class="block updates" aria-labelledby="news-title">
+      <div class="wrap">
+        <div class="heading reveal">
+          <p class="eyebrow">Notas de versão</p>
+          <h2 id="news-title">Atualizações</h2>
+          <span class="sync" id="source">GitHub Releases</span>
+        </div>
+        <div id="news"></div>
+        <noscript>Versão 1.0.4 · Carcereiro e Rasgada. Dois novos infectados, iluminação aprimorada e ajustes de gráficos.</noscript>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#inicio"><img src="media/emblema.svg" alt="" width="33" height="33">Gateblight</a>
+      <span id="status">Downloads suspensos para análise de segurança.</span>
+      <a class="top" href="#inicio">Voltar ao topo <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12 12 5 19 12M12 5V20"/></svg></a>
+    </div>
+  </footer>
+  <audio id="ambience" src="media/fosso.mp3" preload="none" loop></audio>
+  <dialog id="cinema" aria-label="Trailer de Gateblight">
+    <button class="close" aria-label="Fechar trailer" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M5 19 19 5"/></svg></button>
+    <video aria-label="Trailer de Gateblight, com sons ambientes sem falas" preload="none" controls playsinline poster="media/social.jpg" src="media/trailer.mp4"></video>
+  </dialog>
+  <dialog id="viewer" aria-label="Galeria de capturas do jogo">
+    <button class="close" aria-label="Fechar galeria" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M5 19 19 5"/></svg></button>
+    <img alt="">
+    <div class="viewer-footer">
+      <button id="prev" aria-label="Imagem anterior"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M12 4 4 12 12 20"/></svg></button>
+      <span id="caption" aria-live="polite"></span>
+      <button id="next" aria-label="Próxima imagem"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12H20M12 4 20 12 12 20"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>
