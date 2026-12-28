@@ -169,7 +169,7 @@ dialog{background:transparent;color:var(--bone);padding:0;border:0;overflow:visi
 dialog[open]{animation:enter .3s ease-out backwards}
 dialog::backdrop{background:#010504f2}
 dialog video,dialog img{width:100%;object-fit:contain;max-height:73vh;margin:auto}
-dialog video{background:#000;aspect-ratio:1104/424}
+dialog video{background:#000;aspect-ratio:1920/816}
 dialog button{width:46px;height:46px;display:grid;place-items:center;background:#191f1e;transition:background .15s}
 dialog button:hover{background:#bf381f}
 .close{position:absolute;right:0;top:-56px;z-index:1}
